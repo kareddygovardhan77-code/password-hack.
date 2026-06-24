@@ -61,11 +61,11 @@ enum {
 	PUTTY_KDF_ARGON2ID
 };
 
-#define PUT_32BIT_MSB_FIRST(cp, value) (	  \
-		(cp)[0] = (unsigned char)((value) >> 24), \
-		(cp)[1] = (unsigned char)((value) >> 16), \
-		(cp)[2] = (unsigned char)((value) >> 8), \
-		(cp)[3] = (unsigned char)(value) )
+#define PUT_32BIT_MSB_FIRST(cp, value) (          \
+                (cp)[0] = (unsigned char)((value) >> 24), \
+                (cp)[1] = (unsigned char)((value) >> 16), \
+                (cp)[2] = (unsigned char)((value) >> 8), \
+                (cp)[3] = (unsigned char)(value) )
 
 #define PUT_32BIT(cp, value) PUT_32BIT_MSB_FIRST(cp, value)
 
@@ -93,26 +93,24 @@ static struct custom_salt {
 } *cur_salt;
 
 static struct fmt_tests putty_tests[] = {
-	{"$putty$1*16*1*0*10c434c33cf160352b7a5b3a1ecd8434f1066cac*432*000000077373682d647373000000806bb7ed4d03163f5be550dba68e0f1af7dae4b49f736ab452552a1163210c1366fd1f65a31bb526b1d3028a31d30b3315c19dc02417db99336f00b1f9565431d02fc59cd756ab6fe506b959df3799e4a70fcbe54ad9ef34d338014add8ac1f57f2a6dce8403c93709cb23d3c379f5de4f9fc45a73b3f9a43e6c1cc220bd38274b0000001500b4bf70cda203027a13135d43e459872eed384a3d0000008049a7d8e8d1db1630f9a9f6b1bf275d01e4287a4c2f038707d8c07ab664dbd264f6b4676de93c1f003bb57146a82314ab6c426628498209fa33c68a881abfd90dc1e978d430c9ace78d6c9895938494e91e3ca50132c9bde8fae4381e6fe59d03a9feee39b10cb2fea4e4d5f5ef10e523d34925f105eff665db2ac35e6cf0a1ac000000800def6e4f7ed4af0f1f8ed9524595d3fecd0a191ea9a6402d4235ee59ff2000011e36b5936280a3b5dc0b8d8ea7747e04ad92e46be8cb374d931c1e78bbdafea4ac16aba2e4b3cbd0779d28a609e848fb54332a169f24fac5e4c736c3dae4f95afe0aacaffb2d4829956fbd17d514614a45f8eefdd0d7d4982d101d72002f05fd*32*b38180c482949f3b4f44a20fd599c2cb411c671b4b120663bef9a61b360e442a*ssh-dss*aes256-cbc*dsa-key-20120721", "password"},
-	{"$putty$1*16*1*0*0dbfd7b4ec870df2fb8becc9efa6feeec683cd98*149*000000077373682d727361000000012500000081008ffc01db52ff6543a67b747e9882d04c32dc769b0b1fa575e1e838133d0bc381291af654b112a6ead07b157e5556d2052c7d516b605415687769f1095e2107067e08cc569e6382b31a42d93bbb4c189c01469872b65e50af3f81ed651cb4144c556cadefda8706f00c65699a074fc4fa5843a8370852d04b8f5575f0f2186611*352*9df7f3992f46922e9e03ee381a9ba06082fcf07f572f5a742400fdbdb8fd850161b0dd877ce1fb5433311c097463a8b0c0d7e98f58d361ca1579a01d30878c8b934653ee1278942ee1fbba092e495d2c8b2f5903b7cb3fd1b5c0445d993e3139fa3741dd51e968fb8cc9cc5c257d25cb94d404e448ec334fc1be713c3156a8c9110280623687a7f3c5a8dede7efa98d4bfd12ae8cef634c0c51dcdccf2a9f65e14bd3f5cb34270ad1ea02732d653073fc2e772e3dfea14fa29a50052831bafedd10bd73a13c52db956e2b674115d9620cc1136432edc4e2968681d177278999cda7cc6aeb9e2427a11f2aee67990c02a400144fab0cf4546d19726247a076423384bd98c3d6fb810ab5ee7ff248b8a87a6652dff7deb38349b9929ba29375dcdd90c7e01ad6900b48cf48300dd157cc80ae94a1d6e7545ec7fcaf96e0172acf08ee7e21e494ca601f5890ad9e8ca5ff89141aa50ae188842da52ae000d38d1fa*ssh-rsa*aes256-cbc*rsa-key-20120721", "openwall"},
+	{ "$putty$1*16*1*0*10c434c33cf160352b7a5b3a1ecd8434f1066cac*432*000000077373682d647373000000806bb7ed4d03163f5be550dba68e0f1af7dae4b49f736ab452552a1163210c1366fd1f65a31bb526b1d3028a31d30b3315c19dc02417db99336f00b1f9565431d02fc59cd756ab6fe506b959df3799e4a70fcbe54ad9ef34d338014add8ac1f57f2a6dce8403c93709cb23d3c379f5de4f9fc45a73b3f9a43e6c1cc220bd38274b0000001500b4bf70cda203027a13135d43e459872eed384a3d0000008049a7d8e8d1db1630f9a9f6b1bf275d01e4287a4c2f038707d8c07ab664dbd264f6b4676de93c1f003bb57146a82314ab6c426628498209fa33c68a881abfd90dc1e978d430c9ace78d6c9895938494e91e3ca50132c9bde8fae4381e6fe59d03a9feee39b10cb2fea4e4d5f5ef10e523d34925f105eff665db2ac35e6cf0a1ac000000800def6e4f7ed4af0f1f8ed9524595d3fecd0a191ea9a6402d4235ee59ff2000011e36b5936280a3b5dc0b8d8ea7747e04ad92e46be8cb374d931c1e78bbdafea4ac16aba2e4b3cbd0779d28a609e848fb54332a169f24fac5e4c736c3dae4f95afe0aacaffb2d4829956fbd17d514614a45f8eefdd0d7d4982d101d72002f05fd*32*b38180c482949f3b4f44a20fd599c2cb411c671b4b120663bef9a61b360e442a*ssh-dss*aes256-cbc*dsa-key-20120721", "password" },
+	{ "$putty$1*16*1*0*0dbfd7b4ec870df2fb8becc9efa6feeec683cd98*149*000000077373682d727361000000012500000081008ffc01db52ff6543a67b747e9882d04c32dc769b0b1fa575e1e838133d0bc381291af654b112a6ead07b157e5556d2052c7d516b605415687769f1095e2107067e08cc569e6382b31a42d93bbb4c189c01469872b65e50af3f81ed651cb4144c556cadefda8706f00c65699a074fc4fa5843a8370852d04b8f5575f0f2186611*352*9df7f3992f46922e9e03ee381a9ba06082fcf07f572f5a742400fdbdb8fd850161b0dd877ce1fb5433311c097463a8b0c0d7e98f58d361ca1579a01d30878c8b934653ee1278942ee1fbba092e495d2c8b2f5903b7cb3fd1b5c0445d993e3139fa3741dd51e968fb8cc9cc5c257d25cb94d404e448ec334fc1be713c3156a8c9110280623687a7f3c5a8dede7efa98d4bfd12ae8cef634c0c51dcdccf2a9f65e14bd3f5cb34270ad1ea02732d653073fc2e772e3dfea14fa29a50052831bafedd10bd73a13c52db956e2b674115d9620cc1136432edc4e2968681d177278999cda7cc6aeb9e2427a11f2aee67990c02a400144fab0cf4546d19726247a076423384bd98c3d6fb810ab5ee7ff248b8a87a6652dff7deb38349b9929ba29375dcdd90c7e01ad6900b48cf48300dd157cc80ae94a1d6e7545ec7fcaf96e0172acf08ee7e21e494ca601f5890ad9e8ca5ff89141aa50ae188842da52ae000d38d1fa*ssh-rsa*aes256-cbc*rsa-key-20120721", "openwall" },
 	/* PuTTYgen 0.70 from July, 2017 */
-	{"$putty$1*16*1*0*69396df4513221459e8302f2b84b56d1f078cce1*51*0000000b7373682d6564323535313900000020abed4c34945b8e98fad03669eba5911b5890e7070d5212547128c2b586c9cba5*48*878992fc0f3bd20a88d182bb9f765ceb259e1076da2c7d4a0987b95bc692c690886f2020b5959399550cb9224cc71f1a*ssh-ed25519*aes256-cbc*ed25519-key-20170722", "openwall"},
-	{"$putty$1*16*1*0*d931af6335088577da918d60a77f3c097d76620a*104*0000001365636473612d736861322d6e69737470323536000000086e6973747032353600000041046bb900eb809a5be6ec1bda5aac286ac9a2e0c7e0bfab317623ccf9b8b47baaedc0a2498287df6cb3a07165461b40ac1dba2f492be96ec841bfcbf93df9d31a43*48*ba7ba53ca50e05e15ba4ea19f2c6891298af84bf7280ea4bdcb7fa0611a9816a5966f972cd4a1eee37a42ac69489601c*ecdsa-sha2-nistp256*aes256-cbc*ecdsa-key-20170722", "openwall"},
-	/* PuTTYgen 0.83-1 from June, 2026 */ /* It uses weaker-than-normal parameters to not overwhelm the test suite */
-	{"$putty$3*1*16*1*0*Argon2d*512*1*1*17d7325cc64d3cdb237a72086a769189*fdd154480d1299150c8e1aa163aab1fa638d93be080024ed042a088a0a77e413*51*0000000b7373682d6564323535313900000020137b8f2f94026b14159d2fca4a3d41699ac2acd6d791ad5ea7c07c95714801af*48*c99fac1f939d531e4dceaf47906df7645a9e9060014ec0029b3202ab7ce328813a5761efed7ebfd8b6d3cf40e11a4b13*ssh-ed25519*aes256-cbc*argon2d-512-1-1", "openwall"},
-	{NULL}
+	{ "$putty$1*16*1*0*69396df4513221459e8302f2b84b56d1f078cce1*51*0000000b7373682d6564323535313900000020abed4c34945b8e98fad03669eba5911b5890e7070d5212547128c2b586c9cba5*48*878992fc0f3bd20a88d182bb9f765ceb259e1076da2c7d4a0987b95bc692c690886f2020b5959399550cb9224cc71f1a*ssh-ed25519*aes256-cbc*ed25519-key-20170722", "openwall" },
+	{ "$putty$1*16*1*0*d931af6335088577da918d60a77f3c097d76620a*104*0000001365636473612d736861322d6e69737470323536000000086e6973747032353600000041046bb900eb809a5be6ec1bda5aac286ac9a2e0c7e0bfab317623ccf9b8b47baaedc0a2498287df6cb3a07165461b40ac1dba2f492be96ec841bfcbf93df9d31a43*48*ba7ba53ca50e05e15ba4ea19f2c6891298af84bf7280ea4bdcb7fa0611a9816a5966f972cd4a1eee37a42ac69489601c*ecdsa-sha2-nistp256*aes256-cbc*ecdsa-key-20170722", "openwall" },
+	/* PuTTYgen 0.83-1 from June, 2026 *//* It uses weaker-than-normal parameters to not overwhelm the test suite */
+	{ "$putty$3*1*16*1*0*Argon2d*512*1*1*17d7325cc64d3cdb237a72086a769189*fdd154480d1299150c8e1aa163aab1fa638d93be080024ed042a088a0a77e413*51*0000000b7373682d6564323535313900000020137b8f2f94026b14159d2fca4a3d41699ac2acd6d791ad5ea7c07c95714801af*48*c99fac1f939d531e4dceaf47906df7645a9e9060014ec0029b3202ab7ce328813a5761efed7ebfd8b6d3cf40e11a4b13*ssh-ed25519*aes256-cbc*argon2d-512-1-1", "openwall" },
+	{ NULL }
 };
 
 static void init(struct fmt_main *self)
 {
 	omp_autotune(self, OMP_SCALE);
 
-	saved_key = mem_calloc(self->params.max_keys_per_crypt,
-	                       sizeof(*saved_key));
+	saved_key = mem_calloc(self->params.max_keys_per_crypt, sizeof(*saved_key));
 	any_cracked = 0;
 	cracked_size = sizeof(*cracked) * self->params.max_keys_per_crypt;
-	cracked = mem_calloc(self->params.max_keys_per_crypt,
-	                     sizeof(*cracked));
+	cracked = mem_calloc(self->params.max_keys_per_crypt, sizeof(*cracked));
 }
 
 static void done(void)
@@ -157,7 +155,7 @@ static int valid(char *ciphertext, struct fmt_main *self)
 	res = atoi(p);
 
 	if (res == 3) {
-		if ((p = strtokm(NULL, "*")) == NULL) /* cipher */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* cipher */
 			goto err;
 		if (!isdec(p))
 			goto err;
@@ -165,7 +163,7 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (res != 1)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* cipher block length */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* cipher block length */
 			goto err;
 		if (!isdec(p))
 			goto err;
@@ -173,7 +171,7 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (res != 16)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* is_mac */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* is_mac */
 			goto err;
 		if (!isdec(p))
 			goto err;
@@ -181,7 +179,7 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (res != 1)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* old_fmt */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* old_fmt */
 			goto err;
 		if (!isdec(p))
 			goto err;
@@ -189,31 +187,31 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (is_old_fmt != 0)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* kdf */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* kdf */
 			goto err;
 		kdf_type = putty_kdf_from_name(p);
 		if (kdf_type < 0)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* argon2 memory */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* argon2 memory */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		argon2_memory = atoi(p);
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* argon2 passes */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* argon2 passes */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		argon2_passes = atoi(p);
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* argon2 parallelism */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* argon2 parallelism */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		argon2_parallelism = atoi(p);
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* argon2 salt */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* argon2 salt */
 			goto err;
 		res = strlen(p);
 		if (res > 128)
@@ -229,7 +227,7 @@ static int valid(char *ciphertext, struct fmt_main *self)
 				goto err;
 		}
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* mac */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* mac */
 			goto err;
 		res = strlen(p);
 		if (res != 64)
@@ -237,7 +235,7 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (hexlenl(p, &extra) != res || extra)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* public_blob_len */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* public_blob_len */
 			goto err;
 		if (!isdec(p))
 			goto err;
@@ -245,12 +243,12 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (res > 4096)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* public_blob */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* public_blob */
 			goto err;
 		if (hexlenl(p, &extra) != res * 2 || extra)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* private_blob_len */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* private_blob_len */
 			goto err;
 		if (!isdec(p))
 			goto err;
@@ -258,17 +256,17 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if (res > 4096)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* private_blob */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* private_blob */
 			goto err;
 		if (hexlenl(p, &extra) != res * 2 || extra)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* alg */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* alg */
 			goto err;
 		if (strlen(p) > 31)
 			goto err;
 
-		if ((p = strtokm(NULL, "*")) == NULL) /* encryption */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* encryption */
 			goto err;
 		if (strlen(p) > 32)
 			goto err;
@@ -276,69 +274,69 @@ static int valid(char *ciphertext, struct fmt_main *self)
 		if ((p = strtokm(NULL, "*")) != NULL && strlen(p) > 512)
 			goto err;
 	} else {
-		if (res != 1) /* check cipher type */
+		if (res != 1)   /* check cipher type */
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* cipher block length*/
+		if ((p = strtokm(NULL, "*")) == NULL)   /* cipher block length */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		res = atoi(p);
-		if (res != 16) /* check cipher block length */
+		if (res != 16)  /* check cipher block length */
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* is_mac */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* is_mac */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		res = atoi(p);
 		if (res != 0 && res != 1)
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* old_fmt */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* old_fmt */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		is_old_fmt = atoi(p);
-		if (is_old_fmt != 0 && is_old_fmt!= 1)
+		if (is_old_fmt != 0 && is_old_fmt != 1)
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* mac */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* mac */
 			goto err;
 		res = strlen(p);
 		if (res > 128)
 			goto err;
 		if (hexlenl(p, &extra) != res || extra)
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* public_blob_len */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* public_blob_len */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		res = atoi(p);
 		if (res > 4096)
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* public_blob */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* public_blob */
 			goto err;
 		if (hexlenl(p, &extra) != res * 2 || extra)
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* private_blob_len */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* private_blob_len */
 			goto err;
 		if (!isdec(p))
 			goto err;
 		res = atoi(p);
 		if (res > 4096)
 			goto err;
-		if ((p = strtokm(NULL, "*")) == NULL)	/* private_blob */
+		if ((p = strtokm(NULL, "*")) == NULL)   /* private_blob */
 			goto err;
 		if (hexlenl(p, &extra) != res * 2 || extra)
 			goto err;
 		if (!is_old_fmt) {
-			if ((p = strtokm(NULL, "*")) == NULL)	/* alg */
+			if ((p = strtokm(NULL, "*")) == NULL)   /* alg */
 				goto err;
 			if (strlen(p) > 31)
 				goto err;
-			if ((p = strtokm(NULL, "*")) == NULL)	/* encryption */
+			if ((p = strtokm(NULL, "*")) == NULL)   /* encryption */
 				goto err;
 			if (strlen(p) > 32)
 				goto err;
-			if ((p = strtokm(NULL, "*")) == NULL)	/* comment */
-				goto ok;  // since comment is optional
+			if ((p = strtokm(NULL, "*")) == NULL)   /* comment */
+				goto ok;        // since comment is optional
 			if (strlen(p) > 512)
 				goto err;
 		}
@@ -360,6 +358,7 @@ static void *get_salt(char *ciphertext)
 	int i;
 	char *p;
 	int hex_len;
+
 	/* ensure alignment */
 	static union {
 		struct custom_salt _cs;
@@ -368,7 +367,7 @@ static void *get_salt(char *ciphertext)
 	struct custom_salt *cs = &(un._cs);
 
 	memset(cs, 0, sizeof(un));
-	ctcopy += FORMAT_TAG_LEN;	/* skip over "$putty$" marker */
+	ctcopy += FORMAT_TAG_LEN;       /* skip over "$putty$" marker */
 	p = strtokm(ctcopy, "*");
 	if (atoi(p) == 3) {
 		cs->ppk_version = 3;
@@ -392,29 +391,21 @@ static void *get_salt(char *ciphertext)
 		hex_len = strlen(p) / 2;
 		cs->argon2_salt_len = hex_len;
 		for (i = 0; i < hex_len; i++)
-			cs->argon2_salt[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->argon2_salt[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		p = strtokm(NULL, "*");
 		cs->mac_len = 32;
 		for (i = 0; i < cs->mac_len; i++)
-			cs->mac[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->mac[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		p = strtokm(NULL, "*");
 		cs->public_blob_len = atoi(p);
 		p = strtokm(NULL, "*");
 		for (i = 0; i < cs->public_blob_len; i++)
-			cs->public_blob[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->public_blob[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		p = strtokm(NULL, "*");
 		cs->private_blob_len = atoi(p);
 		p = strtokm(NULL, "*");
 		for (i = 0; i < cs->private_blob_len; i++)
-			cs->private_blob[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->private_blob[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		p = strtokm(NULL, "*");
 		strcpy(cs->alg, p);
 		p = strtokm(NULL, "*");
@@ -434,23 +425,17 @@ static void *get_salt(char *ciphertext)
 		p = strtokm(NULL, "*");
 		cs->mac_len = 20;
 		for (i = 0; i < cs->mac_len; i++)
-			cs->mac[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->mac[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		p = strtokm(NULL, "*");
 		cs->public_blob_len = atoi(p);
 		p = strtokm(NULL, "*");
 		for (i = 0; i < cs->public_blob_len; i++)
-			cs->public_blob[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->public_blob[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		p = strtokm(NULL, "*");
 		cs->private_blob_len = atoi(p);
 		p = strtokm(NULL, "*");
 		for (i = 0; i < cs->private_blob_len; i++)
-			cs->private_blob[i] =
-			    atoi16[ARCH_INDEX(p[i * 2])] * 16 +
-			    atoi16[ARCH_INDEX(p[i * 2 + 1])];
+			cs->private_blob[i] = atoi16[ARCH_INDEX(p[i * 2])] * 16 + atoi16[ARCH_INDEX(p[i * 2 + 1])];
 		if (!cs->old_fmt) {
 			p = strtokm(NULL, "*");
 			strcpy(cs->alg, p);
@@ -516,6 +501,7 @@ static int LAME_ssh2_load_userkey(char *passphrase)
 	if (cur_salt->cipher) {
 		unsigned char key[40];
 		SHA_CTX s;
+
 		if (cur_salt->private_blob_len % cur_salt->cipherblk)
 			goto error;
 
@@ -529,8 +515,7 @@ static int LAME_ssh2_load_userkey(char *passphrase)
 			rc = argon2_hash(cur_salt->argon2_passes, cur_salt->argon2_memory,
 			                 cur_salt->argon2_parallelism, passphrase, passlen,
 			                 cur_salt->argon2_salt, cur_salt->argon2_salt_len,
-			                 kdf_out, sizeof(kdf_out), NULL, 0,
-			                 atype, ARGON2_VERSION_13);
+			                 kdf_out, sizeof(kdf_out), NULL, 0, atype, ARGON2_VERSION_13);
 			if (rc != ARGON2_OK)
 				goto error;
 			memcpy(key, kdf_out, 32);
@@ -539,17 +524,17 @@ static int LAME_ssh2_load_userkey(char *passphrase)
 			have_v3_mackey = 1;
 		} else {
 			SHA1_Init(&s);
-			SHA1_Update(&s, (void*)"\0\0\0\0", 4);
+			SHA1_Update(&s, (void *)"\0\0\0\0", 4);
 			SHA1_Update(&s, passphrase, passlen);
 			SHA1_Final(key + 0, &s);
 			SHA1_Init(&s);
-			SHA1_Update(&s, (void*)"\0\0\0\1", 4);
+			SHA1_Update(&s, (void *)"\0\0\0\1", 4);
 			SHA1_Update(&s, passphrase, passlen);
 			SHA1_Final(key + 20, &s);
 			memset(iv, 0, 32);
 		}
 		AES_set_decrypt_key(key, 256, &akey);
-		AES_cbc_encrypt(cur_salt->private_blob, out , cur_salt->private_blob_len, &akey, iv, AES_DECRYPT);
+		AES_cbc_encrypt(cur_salt->private_blob, out, cur_salt->private_blob_len, &akey, iv, AES_DECRYPT);
 	} else {
 		memcpy(out, cur_salt->private_blob, cur_salt->private_blob_len);
 	}
@@ -557,7 +542,8 @@ static int LAME_ssh2_load_userkey(char *passphrase)
 	{
 		unsigned char binary[32];
 		unsigned char *macdata;
-		unsigned char macdata_ar[4*5+sizeof(cur_salt->alg)+sizeof(cur_salt->encryption)+sizeof(cur_salt->comment)+sizeof(cur_salt->public_blob)+sizeof(cur_salt->private_blob)+1];
+		unsigned char macdata_ar[4 * 5 + sizeof(cur_salt->alg) + sizeof(cur_salt->encryption) + sizeof(cur_salt->comment) +
+		                         sizeof(cur_salt->public_blob) + sizeof(cur_salt->private_blob) + 1];
 		int maclen;
 
 		if (cur_salt->old_fmt) {
@@ -571,10 +557,7 @@ static int LAME_ssh2_load_userkey(char *passphrase)
 			int commlen = strlen(cur_salt->comment);
 
 			maclen = (4 + namelen +
-					4 + enclen +
-					4 + commlen +
-					4 + cur_salt->public_blob_len +
-					4 + cur_salt->private_blob_len);
+			          4 + enclen + 4 + commlen + 4 + cur_salt->public_blob_len + 4 + cur_salt->private_blob_len);
 			p = macdata_ar;
 #define DO_STR(s,len) PUT_32BIT(p,(len));memcpy(p+4,(s),(len));p+=4+(len)
 			DO_STR(cur_salt->alg, namelen);
@@ -598,7 +581,7 @@ static int LAME_ssh2_load_userkey(char *passphrase)
 				char header[] = "putty-private-key-file-mac-key";
 
 				SHA1_Init(&s);
-				SHA1_Update(&s, header, sizeof(header)-1);
+				SHA1_Update(&s, header, sizeof(header) - 1);
 				if (cur_salt->cipher && passphrase)
 					SHA1_Update(&s, passphrase, passlen);
 				SHA1_Final(mackey, &s);
@@ -626,13 +609,13 @@ static int crypt_all(int *pcount, struct db_salt *salt)
 	}
 
 #ifdef _OPENMP
-#pragma omp parallel for
+	#pragma omp parallel for
 #endif
 	for (index = 0; index < count; index++) {
 		cracked[index] = LAME_ssh2_load_userkey(saved_key[index]);
 		if (cracked[index])
 #ifdef _OPENMP
-#pragma omp atomic
+			#pragma omp atomic
 #endif
 			any_cracked |= 1;
 	}
@@ -671,8 +654,8 @@ struct fmt_main fmt_putty = {
 		MIN_KEYS_PER_CRYPT,
 		MAX_KEYS_PER_CRYPT,
 		FMT_CASE | FMT_8_BIT | FMT_OMP | FMT_HUGE_INPUT,
-		{ NULL },
-		{ FORMAT_TAG },
+		{ NULL},
+		{ FORMAT_TAG},
 		putty_tests
 	},
 	{
@@ -684,7 +667,7 @@ struct fmt_main fmt_putty = {
 		fmt_default_split,
 		fmt_default_binary,
 		get_salt,
-		{ NULL },
+		{ NULL},
 		fmt_default_source,
 		{
 			fmt_default_binary_hash
@@ -705,4 +688,4 @@ struct fmt_main fmt_putty = {
 	}
 };
 
-#endif /* plugin stanza */
+#endif                          /* plugin stanza */
