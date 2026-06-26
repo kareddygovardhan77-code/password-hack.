@@ -31,6 +31,7 @@
 
 #include "memory.h"
 #include "jumbo.h"
+#include "common.h"
 #if _MSC_VER
 #include <io.h>
 #endif
@@ -70,38 +71,6 @@ static unsigned char argon2_salt[64];
 static int argon2_salt_len;
 static unsigned char *public_blob, *private_blob;
 static int public_blob_len, private_blob_len;
-
-static int hexval(int c)
-{
-	if (c >= '0' && c <= '9')
-		return c - '0';
-	if (c >= 'a' && c <= 'f')
-		return c - 'a' + 10;
-	if (c >= 'A' && c <= 'F')
-		return c - 'A' + 10;
-
-	return -1;
-}
-
-static int hex_to_bin(const char *hex, unsigned char *out, int out_max)
-{
-	int len = strlen(hex);
-	int i;
-
-	if ((len & 1) || len / 2 > out_max)
-		return -1;
-
-	for (i = 0; i < len; i += 2) {
-		int hi = hexval((unsigned char)hex[i]);
-		int lo = hexval((unsigned char)hex[i + 1]);
-
-		if (hi < 0 || lo < 0)
-			return -1;
-		out[i / 2] = (hi << 4) | lo;
-	}
-
-	return len / 2;
-}
 
 static char *read_body(FILE *fp)
 {
@@ -213,6 +182,8 @@ static int read_header(FILE *fp, char *header)
 static int init_LAME(const char *filename)
 {
 	FILE *fp;
+
+	common_init();
 
 	argon2_memory = argon2_passes = argon2_parallelism = 0;
 	argon2_salt_len = 0;
@@ -331,7 +302,12 @@ static int init_LAME(const char *filename)
 			goto error;
 		if ((b = read_body(fp)) == NULL)
 			goto error;
-		argon2_salt_len = hex_to_bin(b, argon2_salt, (int)sizeof(argon2_salt));
+		int extra;
+		argon2_salt_len = hexlenl(b, &extra);
+		if (extra || argon2_salt_len > (int)sizeof(argon2_salt) * 2)
+			goto error;
+		for (i = 0; i < argon2_salt_len; i++)
+			argon2_salt[i] = atoi16[ARCH_INDEX(b[i * 2])] * 16 + atoi16[ARCH_INDEX(b[i * 2 + 1])];
 		MEM_FREE(b);
 		if (argon2_salt_len <= 0)
 			goto error;

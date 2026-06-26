@@ -488,6 +488,34 @@ static int putty_argon2_type(int kdf_type)
 	}
 }
 
+static unsigned int tunable_cost_t(void *_salt)
+{
+	struct custom_salt *salt = (struct custom_salt *)_salt;
+
+	return salt->argon2_passes;
+}
+
+static unsigned int tunable_cost_m(void *_salt)
+{
+	struct custom_salt *salt = (struct custom_salt *)_salt;
+
+	return salt->argon2_memory;
+}
+
+static unsigned int tunable_cost_p(void *_salt)
+{
+	struct custom_salt *salt = (struct custom_salt *)_salt;
+
+	return salt->argon2_parallelism;
+}
+
+static unsigned int tunable_cost_type(void *_salt)
+{
+	struct custom_salt *salt = (struct custom_salt *)_salt;
+
+	return salt->kdf_type;
+}
+
 static int LAME_ssh2_load_userkey(char *passphrase)
 {
 	int passlen = strlen(passphrase);
@@ -654,7 +682,12 @@ struct fmt_main fmt_putty = {
 		MIN_KEYS_PER_CRYPT,
 		MAX_KEYS_PER_CRYPT,
 		FMT_CASE | FMT_8_BIT | FMT_OMP | FMT_HUGE_INPUT,
-		{ NULL},
+		{
+			"t",
+			"m",
+			"p",
+			"type [0:none 1:Argon2d 2:Argon2i 3:Argon2id]"
+		},
 		{ FORMAT_TAG},
 		putty_tests
 	},
@@ -667,7 +700,12 @@ struct fmt_main fmt_putty = {
 		fmt_default_split,
 		fmt_default_binary,
 		get_salt,
-		{ NULL},
+		{
+			tunable_cost_t,
+			tunable_cost_m,
+			tunable_cost_p,
+			tunable_cost_type
+		},
 		fmt_default_source,
 		{
 			fmt_default_binary_hash
